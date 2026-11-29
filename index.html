@@ -462,11 +462,16 @@ function startCountdown(){
 }
 
 // CAKE
+
 function blowCandles(){
- document.getElementById("cake").classList.add("blown");
- document.getElementById("wishMessage").textContent=
- "Wish made! Happy Birthday, Sonam! 💜🎉";
- launchConfetti();
+  document.getElementById("cake").classList.add("blown");
+
+  document.getElementById("wishMessage").textContent =
+    "Wish made! Happy Birthday, Sonam! 💜🎉";
+
+  launchConfetti();
+  launchSideCrackers();
+  launchBalloons();
 }
 function relightCandles(){
  document.getElementById("cake").classList.remove("blown");
