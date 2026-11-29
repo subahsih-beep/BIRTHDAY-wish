@@ -193,7 +193,31 @@ footer{padding:35px;background:#f4eafa}
  .cake{transform:scale(.85)}
  .cake-message{font-size:17px}
  .cake-message strong{font-size:25px}
+}/* Your existing CSS code */
+
+@keyframes birthdayBurst {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, -100px) scale(2);
+    opacity: 0;
+  }
 }
+
+@keyframes birthdayFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+</style>
 </style>
 </head>
 
@@ -472,56 +496,53 @@ function blowCandles(){
  launchSideCrackers();
  launchBalloons();
 }
+
 function launchSideCrackers(){
   const emojis = ["🎆", "🎇", "✨", "🎉", "💥"];
 
   [5, 95].forEach(side => {
-    for(let i = 0; i < 12; i++){
-      const cracker = document.createElement("div");
-      cracker.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      cracker.style.position = "fixed";
-      cracker.style.left = side + "%";
-      cracker.style.top = (35 + Math.random() * 30) + "%";
-      cracker.style.fontSize = "28px";
-      cracker.style.zIndex = "9999";
-      cracker.style.pointerEvents = "none";
-      cracker.style.transition = "all 1.5s ease-out";
-      document.body.appendChild(cracker);
+    for(let i = 0; i < 15; i++){
+      const item = document.createElement("div");
+      item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
 
-      requestAnimationFrame(() => {
-        cracker.style.transform =
-          `translate(${(Math.random() - 0.5) * 180}px, ${(Math.random() - 0.5) * 180}px) scale(1.8)`;
-        cracker.style.opacity = "0";
+      Object.assign(item.style, {
+        position: "fixed",
+        left: side + "%",
+        top: (30 + Math.random() * 40) + "%",
+        fontSize: "32px",
+        zIndex: "99999",
+        pointerEvents: "none",
+        animation: "birthdayBurst 1.8s ease-out forwards"
       });
 
-      setTimeout(() => cracker.remove(), 1600);
+      document.body.appendChild(item);
+      setTimeout(() => item.remove(), 1900);
     }
   });
 }
 
 function launchBalloons(){
-  const colors = ["🎈", "💜", "💗", "💛", "💙"];
+  const colors = ["🎈", "🎈", "🎈", "💜", "💗"];
 
-  for(let i = 0; i < 18; i++){
+  for(let i = 0; i < 20; i++){
     const balloon = document.createElement("div");
     balloon.textContent = colors[Math.floor(Math.random() * colors.length)];
-    balloon.style.position = "fixed";
-    balloon.style.left = (Math.random() * 95) + "%";
-    balloon.style.bottom = "-60px";
-    balloon.style.fontSize = (25 + Math.random() * 25) + "px";
-    balloon.style.zIndex = "9998";
-    balloon.style.pointerEvents = "none";
-    balloon.style.transition = "transform 5s linear, opacity 1s";
-    document.body.appendChild(balloon);
 
-    requestAnimationFrame(() => {
-      balloon.style.transform = `translateY(-${window.innerHeight + 150}px)`;
+    Object.assign(balloon.style, {
+      position: "fixed",
+      left: (Math.random() * 95) + "%",
+      bottom: "-70px",
+      fontSize: (30 + Math.random() * 25) + "px",
+      zIndex: "99999",
+      pointerEvents: "none",
+      animation: `birthdayFloat ${4 + Math.random() * 3}s linear forwards`
     });
 
-    setTimeout(() => balloon.style.opacity = "0", 4500);
-    setTimeout(() => balloon.remove(), 6000);
+    document.body.appendChild(balloon);
+    setTimeout(() => balloon.remove(), 7500);
   }
 }
+
 
 function relightCandles(){
  document.getElementById("cake").classList.remove("blown");
