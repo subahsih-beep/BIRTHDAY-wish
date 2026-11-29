@@ -464,15 +464,65 @@ function startCountdown(){
 // CAKE
 
 function blowCandles(){
-  document.getElementById("cake").classList.add("blown");
+ document.getElementById("cake").classList.add("blown");
+ document.getElementById("wishMessage").textContent =
+ "Wish made! Happy Birthday, Sonam! 💜🎉";
 
-  document.getElementById("wishMessage").textContent =
-    "Wish made! Happy Birthday, Sonam! 💜🎉";
-
-  launchConfetti();
-  launchSideCrackers();
-  launchBalloons();
+ launchConfetti();
+ launchSideCrackers();
+ launchBalloons();
 }
+function launchSideCrackers(){
+  const emojis = ["🎆", "🎇", "✨", "🎉", "💥"];
+
+  [5, 95].forEach(side => {
+    for(let i = 0; i < 12; i++){
+      const cracker = document.createElement("div");
+      cracker.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      cracker.style.position = "fixed";
+      cracker.style.left = side + "%";
+      cracker.style.top = (35 + Math.random() * 30) + "%";
+      cracker.style.fontSize = "28px";
+      cracker.style.zIndex = "9999";
+      cracker.style.pointerEvents = "none";
+      cracker.style.transition = "all 1.5s ease-out";
+      document.body.appendChild(cracker);
+
+      requestAnimationFrame(() => {
+        cracker.style.transform =
+          `translate(${(Math.random() - 0.5) * 180}px, ${(Math.random() - 0.5) * 180}px) scale(1.8)`;
+        cracker.style.opacity = "0";
+      });
+
+      setTimeout(() => cracker.remove(), 1600);
+    }
+  });
+}
+
+function launchBalloons(){
+  const colors = ["🎈", "💜", "💗", "💛", "💙"];
+
+  for(let i = 0; i < 18; i++){
+    const balloon = document.createElement("div");
+    balloon.textContent = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.position = "fixed";
+    balloon.style.left = (Math.random() * 95) + "%";
+    balloon.style.bottom = "-60px";
+    balloon.style.fontSize = (25 + Math.random() * 25) + "px";
+    balloon.style.zIndex = "9998";
+    balloon.style.pointerEvents = "none";
+    balloon.style.transition = "transform 5s linear, opacity 1s";
+    document.body.appendChild(balloon);
+
+    requestAnimationFrame(() => {
+      balloon.style.transform = `translateY(-${window.innerHeight + 150}px)`;
+    });
+
+    setTimeout(() => balloon.style.opacity = "0", 4500);
+    setTimeout(() => balloon.remove(), 6000);
+  }
+}
+
 function relightCandles(){
  document.getElementById("cake").classList.remove("blown");
  document.getElementById("wishMessage").textContent=
